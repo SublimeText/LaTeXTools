@@ -386,6 +386,12 @@ contexts:
   log-message-end:
     - match: \.$
       pop: 1
+    # opening block
+    - match: ^(?=\([^)]*[./][^)]*$)
+      pop: 1
+    # register definition
+    - match: ^(?=\\[\w@]+\s*=)
+      pop: 1
 
   log-paragraph-end:
     # empty line
