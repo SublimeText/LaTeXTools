@@ -521,6 +521,16 @@ class LatextoolsMakePdfCommand(sublime_plugin.WindowCommand):
                 env = os.environ.copy()
             env["PATH"] = path
 
+        # Setup additional variables to expand in environment variables or command lines
+        folders = self.window.folders()
+        folder = os.path.normpath(folders[0]) if folders else ""
+        project_file = self.window.project_file_name()
+        project_path = os.path.normpath(os.path.dirname(project_file)) if project_file else folder
+        additional_vars = {
+            "folder": folder,
+            "project_path": project_path,
+        }
+
         try:
             builder = get_plugin(f"{builder_name}_builder")
         except NoSuchPluginException:
@@ -550,6 +560,7 @@ class LatextoolsMakePdfCommand(sublime_plugin.WindowCommand):
             platform_settings,
             shell,
             env,
+            additional_vars,
         )
 
         thread = CmdThread(self)
