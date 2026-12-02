@@ -587,6 +587,8 @@ The `PdfBuilder` defines `expandvars(template: str)` and `expandvarsquoted(templ
 | `$aux_directory`    | The auxiliary directory set via [build configuration](#configuration)
 | `$output_directory` | The output directory set via [build configuration](#configuration)
 | `$jobname`          | The jobname set via [build configuration](#configuration)
+| `$folder`           | The path of first folder listed in Sublime Text's sidebar
+| `$project_path`     | The directory of the .sublime-project open in current window or `$folder` otherwise
 | `$eol`              | Will be replaced by empty string. Relevant to prevent automatic `$file_base_name` appending in [script builder](#script-builder).
 
 #### PdfBuilder Variables
@@ -613,6 +615,7 @@ The `PdfBuilder` defines following attributes for direct use in builders' workfl
 | self.abort_on_error        | specifies whether to abort build on non-zero exit status of executed command. (default: `True`)
 | self.run_in_shell          | specifies whether to run commands in login shell. Value depends on build system configuration. (default: `False`)
 | self.out                   | the output from most recently run command.
+| self.vars                  | dirctionary of additional Sublime Text internal variables (see: `$folder`, `$project_path`)
 
 ---
 
