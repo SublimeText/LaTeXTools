@@ -3,6 +3,7 @@ from __future__ import annotations
 import ctypes
 import os
 import shutil
+from itertools import chain
 from string import Template
 from textwrap import indent
 from typing import TYPE_CHECKING
@@ -50,6 +51,7 @@ class PdfBuilder(LaTeXToolsPlugin):
         platform_settings: dict[str, object],
         shell: bool,
         env: dict[str, str] | None,
+        vars: dict[str, str],
     ):
         """
         Constructs a new pdf builder engine instance.
@@ -93,6 +95,8 @@ class PdfBuilder(LaTeXToolsPlugin):
             A dictionary containing custom environment variables
             from sublime-build file or "platform_settings".
 
+        :param vars:
+            A dictionary containing custom Sublime Text variables.
         """
         self.run_in_shell = shell
         """
@@ -121,6 +125,7 @@ class PdfBuilder(LaTeXToolsPlugin):
         self.tex_directives = tex_directives
         self.builder_settings = builder_settings
         self.platform_settings = platform_settings
+        self.vars = vars
 
         self.display_log = self.builder_settings.get("display_log", False)
         """
@@ -310,6 +315,7 @@ class PdfBuilder(LaTeXToolsPlugin):
             aux_directory=self.aux_directory_full,
             jobname=self.job_name,
             engine=self.engine,
+            **self.vars,
             **custom_vars,
         )
 
@@ -330,7 +336,9 @@ class PdfBuilder(LaTeXToolsPlugin):
         :returns:
             A string with all known variables expanded.
         """
-        escaped_vars = {k: shell_quote(v) for k, v in custom_vars}
+        escaped_vars = {
+            k: shell_quote(v) for k, v in chain(self.vars.items(), custom_vars.items())
+        }
 
         return Template(text).safe_substitute(
             eol="",  # a dummy to be used to prevent automatic base_name appending
