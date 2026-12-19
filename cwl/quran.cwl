@@ -1,5 +1,5 @@
 # quran package
-# Matthew Bertucci 2026/03/12 for v2.42
+# Matthew Bertucci 2026/11/29 for v2.8
 
 #include:ifxetex
 #include:biditools
@@ -21,6 +21,7 @@ transfa
 transfr
 trans=#lt,de,en,fa,fr
 wordwise
+warsh
 #endkeyvals
 
 \quransurah
@@ -69,6 +70,12 @@ wordwise
 \SetOrnamentalBraces{opening brace}{closing brace}
 \SetAyahMarkerStyle{begin marker}{end marker}
 \ResetAyahMarkerStyle
+\quranlogo#*
+\quranlogo[includegraphics options%keyvals]#*
+
+# luatex only
+\SetDiacriticColor{color}
+\DiacriticColorOff
 
 ## All option-specific commands listed with #S to account for many
 ## ways of loading, e.g. translt, trans=lt, trans={de,en,lt}, ...

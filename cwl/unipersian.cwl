@@ -1,34 +1,70 @@
 # unipersian package
-# Matthew Bertucci 2026/09/11 for v0.1.0
+# Matthew Bertucci 2026/12/04 for v1.0.0
 
 #include:iftex
 #include:xkeyval
-#include:babel
+#include:babelbidi
 #include:fontspec
 
 #keyvals:\usepackage/unipersian#c
-bidi=
-layout=
+main=%<language%>
+englishprovide=
+persianprovide=
+encodings={%<list of encodings%>}
+quickindex
+quickindex-variant1
+quickindex-variant2
+quickindex-variant=#one,two,three
+Kashida=#on,off
+localize=#on,off
+shahanshahi
+# options passed to babelbidi
+arabmaths
+autofootnoterule
+bidi=#basic,bidi-r,default
+code=%<language%>
+extrafootnotefeatures
+fontcache#true,false
+latin=%<language%>
+layout=%<selectors%>
+logostyle=#auto,simple
+ltr=%<language%>
+mintedunicode#true,false
+rtl=%<language%>
+textwidthfootnoterule
 #endkeyvals
 
-\settextfont{font}
-\settextfont[font features%keyvals]{font}
-\setlatintextfont{font}
-\setlatintextfont[font features%keyvals]{font}
+#ifOption:Kashida
+\KashidaOn
+\KashidaOff
+#endif
+#ifOption:Kashida=on
+\KashidaOn
+\KashidaOff
+#endif
+
+\setpersiantextfont{font}
+\setpersiantextfont[font features%keyvals]{font}
 \setpersiansansfont{font}
 \setpersiansansfont[font features%keyvals]{font}
 \setpersianmonofont{font}
 \setpersianmonofont[font features%keyvals]{font}
-\setlatinsansfont{font}
-\setlatinsansfont[font features%keyvals]{font}
-\setlatinmonofont{font}
-\setlatinmonofont[font features%keyvals]{font}
 \defpersianfont{command}{font}#d
 \defpersianfont{command}[font features%keyvals]{font}#d
-\deflatinfont{command}{font}#d
-\deflatinfont{command}[font features%keyvals]{font}#d
+\setiranicfont{font}
+\setiranicfont[font features%keyvals]{font}
+\setnavarfont{font}
+\setnavarfont[font features%keyvals]{font}
+\setpookfont{font}
+\setpookfont[font features%keyvals]{font}
+\setsayehfont{font}
+\setsayehfont[font features%keyvals]{font}
+\setmathdigitfont{font}
+\setmathdigitfont[font features%keyvals]{font}
+\setmathsfdigitfont{font}
+\setmathsfdigitfont[font features%keyvals]{font}
 
-#keyvals:\settextfont,\setlatintextfont,\setpersiansansfont,\setpersianmonofont,\setlatinsansfont,\setlatinmonofont,\defpersianfont,\deflatinfont
+#keyvals:\setpersiantextfont,\setpersiansansfont,\setpersianmonofont,\defpersianfont,\setiranicfont,\setnavarfont,\setpookfont,\setsayehfont,\setmathdigitfont,\setmathsfdigitfont
 Alternate=%<feature%>
 Annotation=
 AutoFakeBold=%<number%>
@@ -105,22 +141,14 @@ Renderer=#Node,Base,Harfbuzz,OpenType,AAT,Graphite
 %fontspecfeature
 #endkeyvals
 
-\begin{RTL}
-\end{RTL}
-\begin{LTR}
-\end{LTR}
-\begin{latin}
-\end{latin}
 \begin{persian}
 \end{persian}
-\begin{LTRitems}#*
-\end{LTRitems}#*
-\begin{RTLitems}#*
-\end{RTLitems}#*
-\begin{LTRbibitems}#*
-\end{LTRbibitems}#*
-\begin{RTLbibitems}#*
-\end{RTLbibitems}#*
+\begin{persian*}
+\end{persian*}
+\begin{persianitems}
+\end{persianitems}
+\begin{parsiitems}#*
+\end{parsiitems}#*
 
 \Abjadnumeral{number}
 \abjadnumeral{number}
@@ -128,28 +156,41 @@ Renderer=#Node,Base,Harfbuzz,OpenType,AAT,Graphite
 \abjad{counter}
 \adadinumeral{number}
 \adadi{counter}
-\beginL#*
-\beginR#*
-\endL#*
-\endR#*
 \harfinumeral{number}
 \harfi{counter}
 \LatinAlphs#*
-\latintoday
-\latinttdefault#*
-\latinttfamily
-\LRE{text}
-\lr{text}
 \PersianAlphs#*
-\persianmainlanguage#*
+\persiansffamily
 \persianttdefault#*
 \persianttfamily
-\resetlatinfont#*
-\RLE{text}
-\rl{text}
-\setparLTR#*
-\setparRTL#*
 \tartibinumeral{number}
 \tartibi{counter}
-\textlatintt{text}
+\textpersiansf{text}
 \textpersiantt{text}
+\iranicdefault#*
+\navardefault#*
+\pookdefault#*
+\sayehdefault#*
+\iranicfamily
+\navarfamily
+\pookfamily
+\sayehfamily
+\textiranic{text}
+\textnavar{text}
+\textpook{text}
+\textsayeh{text}
+\DefaultMathDigits
+\PersianMathDigits
+\AutoMathDigits
+\XePersian#*
+\xepersianversion#*
+\xepersiandate#*
+\prq
+\plq
+\persianfont
+\persianyear
+\persianmonth
+\persianday
+\shahyear
+\persiantoday
+\shahtoday

@@ -1,5 +1,5 @@
 # enumext package
-# Matthew Bertucci 2025/07/09 for v1.6
+# Matthew Bertucci 2026/11/29 for v2.7
 
 #include:multicol
 
@@ -24,6 +24,8 @@
 \setenumextmeta{key name%specialDef}{keyvals}#s#%enumextmetakey
 \setenumextmeta[level]{key name%specialDef}{keyvals}#s#%enumextmetakey
 \setenumextmeta*{key name%specialDef}{keyvals}#s#%enumextmetakey
+
+\AddEnumextCounter{counter style}{widest label}
 
 \resetenumext{counter}
 \resetenumext[level]{counter}
@@ -156,6 +158,7 @@ no-store
 #keyvals:\begin{enumext*},\begin{keyans*},\printkeyans*
 mini-right=%<content%>
 mini-right*=%<content%>
+item-break#true,false
 #endkeyvals
 
 #keyvals:\anskey,\begin{anskey*}

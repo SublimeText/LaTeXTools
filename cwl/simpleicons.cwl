@@ -1,5 +1,5 @@
 # simpleicons package
-# Matthew Bertucci 2026/10/09 for v16.34.0
+# Matthew Bertucci 2026/12/06 for v16.39.0
 
 #include:iftex
 
@@ -70,6 +70,7 @@ agentskills
 agora
 aib
 aidungeon
+aisdk
 aiohttp
 aiqfome
 airasia
@@ -239,6 +240,7 @@ asciidoctor
 asciinema
 asda
 aseprite
+aspire
 assemblyscript
 asterisk
 astonmartin
@@ -415,6 +417,7 @@ brex
 bricks
 britishairways
 broadcom
+browserslist
 bruno
 bsd
 bspwm
@@ -928,6 +931,7 @@ ethiopianairlines
 etihadairways
 etsy
 europeanunion
+eve
 eventstore
 evernote
 everydotorg
@@ -1290,6 +1294,7 @@ h2database
 handshake
 handshakeprotocol
 happycow
+haproxy
 harbor
 harmonyos
 hashcat
@@ -1589,6 +1594,7 @@ kinsta
 kirby
 kit
 kitsu
+kitty
 kiwix
 klarna
 kleinanzeigen
@@ -1995,6 +2001,7 @@ netlify
 nette
 netto
 neutralinojs
+newapi
 newbalance
 newegg
 newgrounds
@@ -2075,6 +2082,7 @@ obsidian
 obsstudio
 obtainium
 ocaml
+oceanbase
 oclc
 oclif
 octanerender
@@ -2144,6 +2152,7 @@ opentofu
 opentui
 openverse
 openvpn
+openvsx
 openwrt
 openzeppelin
 openzfs
@@ -3083,6 +3092,7 @@ tradingview
 trae
 traefikmesh
 traefikproxy
+trafficdotcv
 trailforks
 trainerroad
 trakt
@@ -3447,6 +3457,7 @@ zendesk
 zenn
 zenodo
 zensar
+zensical
 zerodha
 zerotier
 zettlr
@@ -3456,6 +3467,7 @@ zigbee
 zigbee2mqtt
 ziggo
 zilch
+zilliz
 zillow
 zingat
 zod
